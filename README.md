@@ -1,73 +1,97 @@
-# SGIC — Concesionaria Ruedas de Oro
+# Concesionaria Ruedas de Oro – SGIC
 
-Taller colaborativo S12 | ISWZ1102 — Programación I | UDLA
+Sistema de Gestión de Inventario y Clientes desarrollado en C
+para registrar vehículos, gestionar clientes, buscar vehículos
+según sus preferencias y registrar ventas.
 
-## Compilación y ejecución
+Los datos se almacenan mediante archivos binarios, permitiendo
+conservar la información después de cerrar el programa.
 
-En Windows con GCC (MinGW), desde la carpeta del proyecto en PowerShell:
+## Información del proyecto
+
+- Universidad: Universidad de Las Américas (UDLA)
+- Carrera: Ingeniería de Software
+- Asignatura: ISWZ1102 – Programación I
+
+## Integrantes
+
+- Anthony López
+- Leandro Macías
+
+## Requisitos
+
+- Visual Studio Code.
+- Git.
+- Compilador GCC (MinGW-w64 para Windows).
+
+## 1. Clonar el repositorio
+
+1. Abrir Visual Studio Code.
+2. Presionar `Ctrl + Shift + P`.
+3. Seleccionar la opción `Git: Clone`.
+4. Pegar la URL del repositorio de GitHub.
+5. Seleccionar la carpeta donde se guardará el proyecto.
+6. Abrir la carpeta del proyecto en Visual Studio Code.
+
+## 2. Compilar el programa
+
+Abrir la terminal integrada de Visual Studio Code y verificar
+que se encuentre en la carpeta donde está el archivo `main.c`.
+
+Comprobar que GCC esté instalado:
 
 ```powershell
-gcc -std=c11 -Wall -Wextra -Wpedantic main.c -o sgic.exe -lm
+gcc --version
+```
+
+Compilar el código fuente para generar el ejecutable:
+
+```powershell
+gcc main.c -o sgic.exe
+```
+
+## 3. Ejecutar el programa
+
+Ejecutar el siguiente comando en la terminal:
+
+```powershell
 .\sgic.exe
 ```
 
-En Linux:
+## 4. Funcionalidades
 
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic main.c -o sgic -lm
-./sgic
-```
+| Opción | Funcionalidad |
+|--------|---------------|
+| 1 | Registrar vehículos. |
+| 2 | Mostrar el inventario de vehículos. |
+| 3 | Registrar clientes y sus preferencias. |
+| 4 | Mostrar los clientes registrados. |
+| 5 | Buscar vehículos según preferencias y presupuesto. |
+| 6 | Registrar una venta. |
+| 7 | Consultar el historial de ventas. |
+| 0 | Salir del programa. |
 
-En Visual Studio (no Visual Studio Code), también se puede crear un proyecto de consola vacío, agregar `main.c` como archivo de origen C y ejecutar con Ctrl+F5.
+## 5. Modo de uso
 
-## Funciones
+1. Registrar los vehículos disponibles mediante la opción 1.
+2. Registrar al cliente y sus preferencias mediante la opción 3.
+3. Buscar vehículos que cumplan con los requisitos y presupuesto
+   del cliente mediante la opción 5.
+4. Seleccionar la opción 6 e ingresar el ID del cliente,
+   el ID del vehículo y el nombre del vendedor.
+5. Confirmar la venta.
+6. Consultar el inventario actualizado o el historial de ventas.
 
-1. Registrar vehículos.
-2. Consultar inventario con estado disponible/vendido.
-3. Registrar clientes y preferencias.
-4. Consultar clientes.
-5. Filtrar vehículos disponibles por marca, tipo, condición y presupuesto del cliente.
-6. Registrar ventas con confirmación y validación de disponibilidad, preferencias y presupuesto.
-7. Consultar historial de ventas.
-8. Salir.
+El sistema valida cada dato al momento de ingresarlo y evita
+que un vehículo vendido pueda ser comercializado nuevamente.
 
-## Persistencia
+## 6. Almacenamiento de datos
 
-Se utilizan estructuras y archivos binarios (`fopen`, `fread`, `fwrite`, `fclose`). Los archivos se crean al registrar el primer dato de cada tipo, en el directorio de trabajo del programa. Los identificadores se calculan a partir de los registros almacenados. El estado vendido se obtiene consultando `ventas.dat`, por lo que una venta no requiere modificar dos archivos. No existe un límite fijo de registros en memoria. El programa está diseñado para un único operador a la vez; los archivos binarios deben reutilizarse con una compilación compatible.
+El programa genera automáticamente los siguientes archivos:
 
-## Caso de prueba
+- `vehiculos.dat`: información de los vehículos.
+- `clientes.dat`: información de los clientes.
+- `ventas.dat`: historial de ventas realizadas.
 
-Registrar los siguientes vehículos de ejemplo (datos ficticios):
-
-| Marca | Modelo | Tipo | Condición | Año | Precio |
-| --- | --- | --- | --- | --- | --- |
-| Chevrolet | D-Max | Camioneta | Usado | 2017 | 13500 |
-| Chevrolet | Colorado | Camioneta | Usado | 2020 | 18000 |
-| Toyota | Hilux | Camioneta | Usado | 2016 | 13900 |
-| Chevrolet | Silverado | Camioneta | Nuevo | 2025 | 45000 |
-| Chevrolet | LUV | Camioneta | Usado | 2005 | 10000 |
-
-Registrar a Ruben, 56 años, marca preferida Chevrolet, tipo camioneta, condición usado, presupuesto 14000. La búsqueda debe mostrar D-Max y LUV. Registrar la venta de D-Max a Ruben con Jose como vendedor. Comprobar que D-Max aparece vendido y la búsqueda solo devuelve LUV.
-
-`caso_prueba.txt` contiene las entradas de una prueba automatizada que también comprueba entradas inválidas, vehículo fuera de presupuesto, doble venta y cancelación. Para reproducirla, ejecutar en una carpeta de pruebas **sin archivos .dat previos**. En PowerShell:
-
-```powershell
-Get-Content caso_prueba.txt | .\sgic.exe
-```
-
-En Linux:
-
-```bash
-./sgic < caso_prueba.txt
-```
-
-`evidencia_prueba.txt` y `evidencia_persistencia.txt` contienen las salidas reales obtenidas en GCC. No se incluyen archivos .dat iniciales: el sistema comienza vacío.
-
-## Archivos del proyecto
-
-- `main.c`: código fuente completo.
-- `README.md`: instrucciones de ejecución y caso de prueba.
-- `caso_prueba.txt`: entradas para reproducir el caso.
-- `evidencia_prueba.txt`: salida de ejecución inicial.
-- `evidencia_persistencia.txt`: salida real después de reiniciar.
-- `informe_base.md`: texto base del informe y espacios para capturas propias.
+Estos archivos permiten conservar la información después de
+cerrar y volver a ejecutar el programa.
